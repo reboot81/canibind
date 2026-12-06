@@ -53,6 +53,10 @@ const ariaShortcuts: GuardrailSource = {
   label: "ARIA",
   href: "https://w3c.github.io/aria/#aria-keyshortcuts",
 };
+const unsungKeyboard: GuardrailSource = {
+  label: "Unsung",
+  href: "https://unsung.aresluna.org/deeper-dive-keyboard-differences-between-windows-and-macs/",
+};
 
 export const guardrailGroups: GuardrailGroup[] = [
   {
@@ -67,6 +71,8 @@ export const guardrailGroups: GuardrailGroup[] = [
       { action: "Bold", windows: "Ctrl + B", mac: "Command (⌘) + B", guidance: "Established in editors. Only activate where formatting is available.", sources: [microsoft, apple] },
       { action: "Italic", windows: "Ctrl + I", mac: "Command (⌘) + I", guidance: "Established in editors. Keep it contextual to editable rich text.", sources: [microsoft, apple] },
       { action: "Underline", windows: "Ctrl + U", mac: "Command (⌘) + U", guidance: "Common editor convention, but it competes with View Source in some browsers; verify the exact browser context.", sources: [microsoft, apple, firefox] },
+      { action: "Text-field navigation", windows: "Home / End", mac: "Control (⌃) + A / E / N / P", guidance: "macOS text fields commonly reserve Control-key navigation. Do not add global bindings for these combinations while an editable control has focus.", sources: [apple, unsungKeyboard] },
+      { action: "Character-producing modifiers", windows: "AltGr / Ctrl + Alt", mac: "Option (⌥) / Option + Shift", guidance: "These combinations can produce locale-specific characters. Avoid making them global shortcuts in text entry; test every supported layout.", sources: [unsungKeyboard, wcagCharacters] },
     ],
   },
   {
